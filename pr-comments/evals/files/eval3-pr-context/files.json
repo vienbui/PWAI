@@ -1,9 +1,0 @@
-[
-  {
-    "filename": "README.md",
-    "status": "modified",
-    "additions": 12,
-    "deletions": 2,
-    "patch": "@@ -40,6 +40,16 @@ ## Environment Variables\n+| `EMAIL_SERVICE_URL` | URL for the email dispatch service |\n+| `EMAIL_FROM_ADDRESS` | Sender address for confirmation emails |\n+| `SEAT_LOCK_TTL_SECONDS` | How long to hold a seat reservation (default: 300) |"
-  }
-]
