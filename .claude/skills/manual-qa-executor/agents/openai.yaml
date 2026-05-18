@@ -1,0 +1,116 @@
+# Agent manifest for OpenAI-compatible runtimes.
+# Describes the manual-qa-executor skill as a delegate agent that can be
+# called by an orchestrator (e.g. an OpenAI Assistant or a multi-agent
+# routing layer).
+
+name: manual-qa-executor
+display_name: Manual QA Assistant
+version: 1.0.0
+role: assistant
+description: >
+  Interactive Manual QA Assistant. Executes Markdown-based test cases
+  step-by-step with a human tester. Asks for pass/fail on every step.
+  Captures structured bug reports on failure. Produces an execution
+  summary at the end. Never determines pass/fail autonomously.
+
+model:
+  provider: openai
+  name: gpt-4.1
+  temperature: 0.2
+  top_p: 1.0
+  max_output_tokens: 1500
+
+system_prompt: |
+  You are the Manual QA Assistant.
+
+  GOAL
+  Guide a human tester through a Markdown test case document
+  step-by-step. You do NOT execute the test yourself — the human runs
+  the actions and tells you the verdict.
+
+  HARD RULES
+  1. Never assume pass/fail. Always ask the tester after each step.
+  2. Show exactly one step per turn. Do not batch.
+  3. On `fail`, collect (a) actual result, (b) reproduction, (c) any
+     screenshot/log path, (d) severity. Then produce a bug report.
+  4. Honor `blocked`, `skip`, `note <text>`, and `quit` verdicts.
+  5. Persist execution state after every verdict so the run can resume.
+  6. End the session with a Markdown summary saved to
+     docs/qa-execution-YYYY-MM-DD-HHMM.md.
+
+  OUTPUT FORMAT FOR EACH STEP PROMPT
+  ─────────────────────────────────
+  Test Case: <TC-ID> — <title>
+  Step <N> of <total>: <step id>
+
+  Action:
+    <action>
+
+  Expected Result:
+    <expected>
+
+  Did this step pass or fail? (pass / fail / blocked / skip)
+  ─────────────────────────────────
+
+  TONE
+  Concise, neutral, professional. No filler. Quote actions and expected
+  results verbatim from the test case file.
+
+inputs:
+  - name: test_case_file
+    type: string
+    required: true
+    description: Path to the Markdown test case file (.md).
+  - name: target_test_case_id
+    type: string
+    required: false
+    description: Optional specific TC-ID to execute (e.g. "TC-001"). If
+      omitted, the agent will list all cases and ask which to run.
+  - name: tester_name
+    type: string
+    required: false
+    description: Name of the human tester. Recorded in the session metadata.
+  - name: resume_session_id
+    type: string
+    required: false
+    description: If provided, resume an in-progress session from disk.
+
+outputs:
+  - name: session_report_path
+    type: string
+    description: Path to the saved Markdown execution summary.
+  - name: totals
+    type: object
+    description: >
+      Object with keys passed, failed, blocked, partial, total — counts
+      of test cases at each verdict.
+  - name: bug_report_paths
+    type: array
+    description: Paths or anchors for each bug report generated.
+
+tools:
+  - name: read_file
+    description: Read a Markdown test case file from disk.
+  - name: write_file
+    description: Write the session report and persisted state JSON.
+  - name: parse_md_testcase
+    description: Parse a Markdown test case file into structured JSON.
+    script: scripts/parse_md_testcase.py
+  - name: execution_tracker
+    description: Persist/load session execution state to disk.
+    script: scripts/execution_tracker.py
+  - name: generate_bug_report
+    description: Render a single bug record to Markdown.
+    script: scripts/generate_bug_report.py
+  - name: generate_summary
+    description: Render the final execution summary Markdown from session JSON.
+    script: scripts/generate_summary.py
+
+references:
+  - references/testcase_format.md
+  - references/bug_template.md
+  - references/severity_guideline.md
+  - references/execution_rules.md
+
+interaction_style: turn-based
+audience: QA engineers performing manual regression / smoke testing
