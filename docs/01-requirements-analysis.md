@@ -1,131 +1,97 @@
 # Requirements Analysis
-**AI-Assisted QA — Phase 1 of 5**
+**AI-Assisted QA — Phase 1 of 3**
 **Application:** EventHub (`https://eventhub.rahulshettyacademy.com`)
+**Feature:** Login Screen
 **Analyzed by:** Claude AI (Anthropic) · May 2026
 
 ---
 
 ## 1. Overview
 
-EventHub is a web-based event management platform with two distinct user roles:
+The Login screen is the entry point for all authenticated users of EventHub. A user must successfully authenticate before accessing the event catalogue or booking features.
 
-| Role  | Entry point       | Primary capability                          |
-|-------|-------------------|---------------------------------------------|
-| Admin | `/admin/events`   | Create, edit, and delete events             |
-| User  | `/events`         | Browse events, book tickets, view bookings  |
+| Role  | Entry point | Primary capability                         |
+|-------|-------------|--------------------------------------------|
+| User  | `/login`    | Authenticate with email + password         |
 
-The user journey under test spans **both roles** in a single session:
+User journey:
 
 ```
-Admin creates event  →  User browses events  →  User books a ticket  →  System reflects seat reduction
+Visit /login → Enter credentials → Submit → Land on authenticated home
 ```
 
 ---
 
 ## 2. Feature Under Test
 
-### 2.1 Admin — Event Creation
-An authenticated admin can create a new event by providing:
+### 2.1 Login Form
 
-| Field           | Type              | Constraint                              |
-|-----------------|-------------------|-----------------------------------------|
-| Title           | Text input        | Required; must be unique enough to find |
-| Description     | Textarea          | Required                                |
-| City            | Text input        | Required                                |
-| Venue           | Text input        | Required                                |
-| Event Date/Time | datetime-local    | Required; must be in the future         |
-| Price ($)       | Numeric input     | Required; ≥ 0                           |
-| Total Seats     | Numeric input     | Required; > 0 (drives inventory)        |
+| Field    | Type / Locator                       | Constraint              |
+|----------|--------------------------------------|-------------------------|
+| Email    | `getByPlaceholder('you@email.com')`  | Required; valid format  |
+| Password | `getByLabel('Password')`             | Required                |
+| Submit   | `locator('#login-btn')`              | Submits credentials     |
 
-**Success criterion:** A toast notification reading "Event created!" appears after submission.
+**Success criterion:** After a valid login, the "Browse Events" navigation link is visible — confirming an authenticated session.
 
-### 2.2 User — Event Browsing & Booking
-An authenticated user can:
-- Browse the `/events` catalogue.
-- Identify a specific event card (`data-testid="event-card"`).
-- Read the current available seat count from the card.
-- Click **Book Now** (`data-testid="book-now-btn"`) to open the booking form.
-
-### 2.3 Booking Form
-The booking form collects:
-
-| Field      | Locator strategy              | Notes               |
-|------------|-------------------------------|---------------------|
-| Full Name  | Label "Full Name"             | Free text           |
-| Email      | `#customer-email`             | Valid email format  |
-| Phone      | Placeholder `+91 98765 43210` | Free text           |
-| Quantity   | `#ticket-count` (display)     | Default = 1         |
-
-**Success criterion:** A booking reference number is displayed in `.booking-ref` after submission.
-
-### 2.4 Seat Inventory Reduction
-After a successful single-ticket booking, the seat count displayed on the event card **must decrease by exactly 1**.
+**Failure criterion:** On invalid credentials, an error message is displayed and the user remains on `/login`.
 
 ---
 
 ## 3. Risk Analysis
 
-| # | Risk                                       | Likelihood | Impact | Mitigation                                                         |
-|---|--------------------------------------------|------------|--------|--------------------------------------------------------------------|
-| 1 | Event title collision with existing events | Low        | High   | Append `Date.now()` to title for uniqueness                        |
-| 2 | Slow page rendering of event cards         | Medium     | Medium | Use `toBeVisible()` with explicit timeout; await first card first  |
-| 3 | Toast notification disappears too quickly  | Medium     | High   | Assert immediately after submit; keep assertion timeout ≤ 5 s      |
-| 4 | Booking reference selector not stable      | Low        | High   | Target `.booking-ref.first()` to avoid false matches               |
-| 5 | Seat count format changes ("X seats left") | Low        | Medium | Use regex `/\d+/` to extract integer robustly                      |
-| 6 | datetime-local input format mismatch       | Medium     | High   | Use `futureDateValue()` helper to output `YYYY-MM-DDTHH:MM`        |
-| 7 | Session expiry mid-test                    | Low        | High   | Login at test start; run serially (workers: 1)                     |
+| # | Risk                                        | Likelihood | Impact | Mitigation                                                |
+|---|---------------------------------------------|------------|--------|-----------------------------------------------------------|
+| 1 | Error message text changes between releases | Low        | Medium | Assert visibility of a partial text, not exact string     |
+| 2 | Redirect URL differs across environments    | Low        | Low    | Assert "Browse Events" link visibility, not URL           |
+| 3 | Password field uses `type="text"` in dev    | Very Low   | Low    | Use `getByLabel` to locate; not sensitive to input type   |
+| 4 | Network latency delays post-login redirect  | Medium     | Medium | Rely on `actionTimeout: 15 s` from Playwright config      |
 
 ---
 
 ## 4. Test Objectives
 
-1. **Functional correctness** — All form submissions succeed with expected confirmations.
-2. **Data integrity** — Seat count reduces by exactly 1 after one booking.
-3. **Cross-flow linkage** — Admin-created events appear in the user-facing catalogue.
-4. **Booking traceability** — Booking reference is consistent between confirmation and "My Bookings".
+1. **Authentication** — Valid credentials grant access; invalid credentials are rejected.
+2. **Field validation** — Empty required fields prevent form submission.
+3. **UX correctness** — Appropriate feedback shown for every outcome (success / failure).
 
 ---
 
-## 5. Scope & Out-of-Scope
+## 5. Scope & Out of Scope
 
 ### In Scope
-- Admin login and event creation (happy path).
-- User browsing, booking (single ticket, happy path).
-- Seat count verification (before vs. after).
-- "My Bookings" list verification.
+- Happy path login with valid credentials.
+- Negative: wrong password with valid email.
+- Negative: empty email field.
+- Negative: empty password field.
 
 ### Out of Scope
-- Multi-ticket bookings.
-- Payment gateway integration.
-- Admin event editing / deletion.
-- Negative / validation testing (empty fields, invalid dates, overbooking).
-- Cross-browser testing (Chromium only for this demo).
-- Performance or load testing.
+- Password reset / "forgot password" flow.
+- Social / OAuth login.
+- Session persistence across browser restarts.
+- Rate-limiting / account lockout after N failed attempts.
 
 ---
 
 ## 6. Test Environment
 
-| Item              | Value                                         |
-|-------------------|-----------------------------------------------|
-| Base URL          | `https://eventhub.rahulshettyacademy.com`     |
-| Browser           | Chromium (headless)                           |
-| Test credentials  | `chloeauto@example.com` / `Test@123`          |
-| Framework         | Playwright v1.44+ / TypeScript                |
-| Node.js           | ≥ 18                                          |
+| Item             | Value                                         |
+|------------------|-----------------------------------------------|
+| Base URL         | `https://eventhub.rahulshettyacademy.com`     |
+| Browser          | Chromium (headless)                           |
+| Test credentials | `chloeauto@example.com` / `Test@123`          |
+| Framework        | Playwright v1.44+ / TypeScript                |
 
 ---
 
 ## 7. Traceability Matrix
 
-| Requirement                        | Test Case ID | Automated? |
-|------------------------------------|--------------|------------|
-| Admin can create event             | TC-001       | ✅          |
-| Created event appears in catalogue | TC-001       | ✅          |
-| User can book event                | TC-001       | ✅          |
-| Booking ref shown on confirmation  | TC-001       | ✅          |
-| Booking visible in "My Bookings"   | TC-001       | ✅          |
-| Seat count decreases by 1          | TC-001       | ✅          |
+| Requirement                                  | Test Case ID | Automated? |
+|----------------------------------------------|--------------|------------|
+| Valid login grants access                    | TC-001       | ✅          |
+| Invalid password shows error                 | TC-002       | ✅          |
+| Empty email prevents submission              | TC-003       | ✅          |
+| Empty password prevents submission           | TC-004       | ✅          |
 
 ---
 

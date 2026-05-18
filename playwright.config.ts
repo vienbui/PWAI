@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Playwright Configuration
- * Project: AI-Assisted QA Demo — EventHub Booking Flow
+ * Project: AI-Assisted QA Demo — EventHub Login Screen
  * Target: https://eventhub.rahulshettyacademy.com
  */
 export default defineConfig({
@@ -11,9 +11,9 @@ export default defineConfig({
   testMatch: '**/*.spec.ts',
 
   // ─── Global settings ────────────────────────────────────────────────────────
-  fullyParallel: false,          // booking test touches shared state; run serially
-  retries: 1,                    // one retry on CI for flakiness tolerance
-  workers: 1,                    // single worker keeps state consistent
+  fullyParallel: true,
+  retries: 1,
+  workers: 4,
   timeout: 60_000,               // 60 s per test
   expect: {
     timeout: 10_000,             // 10 s per assertion
