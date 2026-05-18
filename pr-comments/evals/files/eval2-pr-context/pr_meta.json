@@ -1,0 +1,11 @@
+{
+  "number": 87,
+  "title": "Refactor retry logic in API client",
+  "body": "Replaces sleep-based retry with configurable backoff strategy.",
+  "branch": "refactor/retry-logic",
+  "base": "main",
+  "author": "dev-bob",
+  "state": "open",
+  "draft": false,
+  "url": "https://github.com/axon-rto/e2e-platform/pull/87"
+}

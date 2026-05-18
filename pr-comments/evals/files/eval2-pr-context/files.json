@@ -1,0 +1,9 @@
+[
+  {
+    "filename": "src/api/client.ts",
+    "status": "modified",
+    "additions": 15,
+    "deletions": 8,
+    "patch": "@@ -63,8 +63,10 @@ // Retry wrapper\n-async function retryRequest(fn, attempt) {\n+async function retryRequest(fn: () => Promise<Response>, attempt: number) {\n   if (attempt > MAX_RETRIES) throw new Error('Max retries exceeded');\n+  await sleep(attempt * 1000);\n+  return fn();\n }"
+  }
+]

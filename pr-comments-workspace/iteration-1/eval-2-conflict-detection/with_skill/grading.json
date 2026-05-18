@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Output contains a review-report.md file",
+      "passed": true,
+      "evidence": "File review-report.md exists at with_skill/outputs/review-report.md"
+    },
+    {
+      "text": "Report contains a Conflicts section for the two competing comments at the same line",
+      "passed": true,
+      "evidence": "Section '⚠️ Conflicts — Require Manual Resolution' present, covering 'src/api/client.ts:67 — 2 competing suggestions'"
+    },
+    {
+      "text": "Report does NOT auto-fix either conflicting comment",
+      "passed": true,
+      "evidence": "Conflict section says 'Discuss in PR thread before applying either fix' — neither option is applied or marked auto-fixable. Summary table shows Auto-fixed=1 (for the return type only) and Conflicts=1."
+    },
+    {
+      "text": "Report presents both Option A (exponentialBackoff) and Option B (circuit-breaker) side-by-side",
+      "passed": true,
+      "evidence": "Conflict section explicitly labels 'Option A (@copilot): Replace raw sleep() with exponentialBackoff()' and 'Option B (@senior-dev): Remove retry delay and switch to circuit-breaker pattern using opossum' with code snippets for each"
+    },
+    {
+      "text": "Report treats the type annotation comment (add return type) as auto-fixable, not a conflict",
+      "passed": true,
+      "evidence": "Return type annotation finding in '🟡 Medium Findings' notes: 'This is an auto-fixable TypeScript type annotation. Adding an explicit return type improves code readability... Safe to apply.' Not placed in the Conflicts section."
+    },
+    {
+      "text": "Summary block or report mentions the conflict",
+      "passed": true,
+      "evidence": "Summary table shows '⚠️ Conflicts: 1'. Opening alert block says '1 critical/high issue(s) that may require attention'. The Recommended Next Actions item 1 references resolving the conflict at client.ts:67."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

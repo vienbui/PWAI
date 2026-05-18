@@ -1,0 +1,67 @@
+[
+  {
+    "id": 100001,
+    "author": "copilot",
+    "body": "Consider adding a null check before accessing `booking.seats`. If `booking` is undefined this will throw a TypeError.\n\n```ts\nif (!booking) throw new Error('Booking not found');\n```",
+    "path": "src/booking/confirmationService.ts",
+    "line": 34,
+    "original_line": 34,
+    "position": 4,
+    "diff_hunk": "@@ -30,6 +30,10 @@ export async function sendConfirmation(bookingId: string) {\n+  const booking = await db.bookings.findById(bookingId);\n+  const seats = booking.seats;\n+  const email = booking.user.email;",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-10T09:00:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/141#discussion_r100001"
+  },
+  {
+    "id": 100002,
+    "author": "copilot",
+    "body": "Remove unused import `lodash` — it's imported on line 1 but never used in this file.\n\n```ts\n// Remove this line:\nimport _ from 'lodash';\n```",
+    "path": "src/booking/confirmationService.ts",
+    "line": 1,
+    "original_line": 1,
+    "position": 1,
+    "diff_hunk": "@@ -1,5 +1,5 @@\n+import _ from 'lodash';\n import { db } from '../db';\n import { sendEmail } from '../email';",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-10T09:01:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/141#discussion_r100002"
+  },
+  {
+    "id": 100003,
+    "author": "senior-dev",
+    "body": "Should we consider using a job queue (e.g. Bull) for sending emails rather than doing it inline in the request handler? If the email service is down, the booking request will fail.",
+    "path": "src/booking/confirmationService.ts",
+    "line": 50,
+    "original_line": 50,
+    "position": 12,
+    "diff_hunk": "@@ -48,6 +48,8 @@ export async function sendConfirmation(bookingId: string) {\n+  await sendEmail(booking.user.email, template);\n+  return { success: true };",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-10T09:15:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/141#discussion_r100003"
+  },
+  {
+    "id": 100004,
+    "author": "qa-engineer",
+    "body": "What happens if `availableSeats` is already 0 when this code runs? I don't see a guard against going negative.",
+    "path": "src/booking/seatValidator.ts",
+    "line": 22,
+    "original_line": 22,
+    "position": 3,
+    "diff_hunk": "@@ -20,4 +20,6 @@ export function decrementSeats(eventId: string) {\n+  event.availableSeats -= 1;\n+  await db.events.update(eventId, { availableSeats: event.availableSeats });",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-10T10:00:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/141#discussion_r100004"
+  },
+  {
+    "id": 100005,
+    "author": "copilot",
+    "body": "Rename `tmp` to a more descriptive variable name like `emailTemplate` to improve readability.\n\n```ts\nconst emailTemplate = buildTemplate(booking);\n```",
+    "path": "src/booking/confirmationService.ts",
+    "line": 44,
+    "original_line": 44,
+    "position": 8,
+    "diff_hunk": "@@ -42,5 +42,5 @@ export async function sendConfirmation(bookingId: string) {\n+  const tmp = buildTemplate(booking);",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-10T09:02:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/141#discussion_r100005"
+  }
+]

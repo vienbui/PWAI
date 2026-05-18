@@ -1,0 +1,16 @@
+[
+  {
+    "filename": "src/booking/confirmationService.ts",
+    "status": "modified",
+    "additions": 45,
+    "deletions": 3,
+    "patch": "@@ -1,5 +1,5 @@\n+import _ from 'lodash';\n import { db } from '../db';\n import { sendEmail } from '../email';\n@@ -30,6 +30,10 @@ export async function sendConfirmation(bookingId: string) {\n+  const booking = await db.bookings.findById(bookingId);\n+  const seats = booking.seats;\n+  const email = booking.user.email;\n@@ -42,5 +42,5 @@ export async function sendConfirmation(bookingId: string) {\n+  const tmp = buildTemplate(booking);\n@@ -48,6 +48,8 @@ export async function sendConfirmation(bookingId: string) {\n+  await sendEmail(booking.user.email, template);\n+  return { success: true };"
+  },
+  {
+    "filename": "src/booking/seatValidator.ts",
+    "status": "added",
+    "additions": 28,
+    "deletions": 0,
+    "patch": "@@ -0,0 +1,28 @@\n+import { db } from '../db';\n+\n+export async function decrementSeats(eventId: string) {\n+  const event = await db.events.findById(eventId);\n+  event.availableSeats -= 1;\n+  await db.events.update(eventId, { availableSeats: event.availableSeats });\n+}"
+  }
+]

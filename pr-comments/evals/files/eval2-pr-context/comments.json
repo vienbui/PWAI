@@ -1,0 +1,41 @@
+[
+  {
+    "id": 300001,
+    "author": "copilot",
+    "body": "Replace the raw `sleep()` with `exponentialBackoff()` to avoid busy-waiting:\n\n```ts\nawait exponentialBackoff(attempt, { base: 200, max: 5000 });\n```",
+    "path": "src/api/client.ts",
+    "line": 67,
+    "original_line": 67,
+    "position": 8,
+    "diff_hunk": "@@ -65,5 +65,7 @@ async function retryRequest(fn: () => Promise<Response>, attempt: number) {\n+  await sleep(attempt * 1000);\n+  return fn();",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-08T14:00:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/87#discussion_r300001"
+  },
+  {
+    "id": 300002,
+    "author": "senior-dev",
+    "body": "We should remove the retry delay entirely and move to a circuit-breaker pattern instead. Sleep-based backoff doesn't scale and adds latency for users even when the service is healthy. I'd rather we integrate `opossum` and remove this retry block completely.",
+    "path": "src/api/client.ts",
+    "line": 67,
+    "original_line": 67,
+    "position": 8,
+    "diff_hunk": "@@ -65,5 +65,7 @@ async function retryRequest(fn: () => Promise<Response>, attempt: number) {\n+  await sleep(attempt * 1000);\n+  return fn();",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-08T14:30:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/87#discussion_r300002"
+  },
+  {
+    "id": 300003,
+    "author": "copilot",
+    "body": "Add explicit return type annotation to `retryRequest`:\n\n```ts\nasync function retryRequest(fn: () => Promise<Response>, attempt: number): Promise<Response> {\n```",
+    "path": "src/api/client.ts",
+    "line": 65,
+    "original_line": 65,
+    "position": 6,
+    "diff_hunk": "@@ -63,4 +63,4 @@ // Retry wrapper\n-async function retryRequest(fn: () => Promise<Response>, attempt: number) {\n+async function retryRequest(fn: () => Promise<Response>, attempt: number): Promise<Response> {",
+    "in_reply_to_id": null,
+    "created_at": "2026-05-08T14:01:00Z",
+    "html_url": "https://github.com/axon-rto/e2e-platform/pull/87#discussion_r300003"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "Output is saved as a Markdown file (test-plan.md)",
+      "passed": true,
+      "evidence": "File exists at the specified path as test-plan.md and contains valid Markdown content with headers, tables, and formatted sections."
+    },
+    {
+      "text": "Document contains a Risk Analysis that flags security risks (token storage, enumeration)",
+      "passed": true,
+      "evidence": "Section 2 'Risk Analysis' includes RISK-001 ('Reset tokens exposed in plaintext in DB') covering token storage, and RISK-005 ('Email enumeration via different responses for registered vs. unregistered emails') covering enumeration."
+    },
+    {
+      "text": "Test scenarios include: valid reset flow, expired token, already-used token, malformed token",
+      "passed": true,
+      "evidence": "TC-006 (valid unexpired token opens form), TC-007 (expired token shows expiry error), TC-010 (already-used token shows 'already used' error), TC-011 (malformed token redirects to /forgot-password) all present."
+    },
+    {
+      "text": "Test scenarios include: password validation rules (length, uppercase, number, special char)",
+      "passed": true,
+      "evidence": "TC-018 (password too short, fewer than 8 characters), TC-019 (password missing uppercase letter), TC-020 (password missing a number), TC-021 (password missing a special character) all explicitly covered."
+    },
+    {
+      "text": "Test scenarios cover rate limiting (per email and per IP)",
+      "passed": true,
+      "evidence": "TC-025/TC-026 cover per-email rate limit (3/hr threshold); TC-028/TC-029 cover per-IP rate limit (10/hr threshold) using different email addresses to isolate the IP counter."
+    },
+    {
+      "text": "Document contains a Traceability Matrix covering REQ-001 through REQ-004",
+      "passed": true,
+      "evidence": "Section 6 'Traceability Matrix' explicitly maps REQ-001 (TC-001–TC-005), REQ-002 (TC-006–TC-013), REQ-003 (TC-014–TC-024), and REQ-004 (TC-025–TC-030)."
+    },
+    {
+      "text": "The plan notes that the email-enumeration prevention (same response regardless of email existence) should be tested",
+      "passed": true,
+      "evidence": "TC-002 ('Reset request with unregistered email (email enumeration prevention)') explicitly states: 'Expected Result: Page displays the same message... The response time is indistinguishable from TC-001 (no timing difference that could be used for enumeration).' Also flagged as RISK-005 in the Risk Register."
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

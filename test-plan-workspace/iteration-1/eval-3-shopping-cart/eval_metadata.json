@@ -1,0 +1,15 @@
+{
+  "eval_id": 3,
+  "eval_name": "shopping-cart",
+  "prompt": "I need a QA test plan for our shopping cart feature. Requirements: /sessions/blissful-quirky-hypatia/mnt/PWAI/test-plan/evals/files/req-shopping-cart.md",
+  "assertions": [
+    "Output is saved as a Markdown file (test-plan.md)",
+    "Test scenarios distinguish between guest and registered user cart behaviour",
+    "Test scenarios cover cart merge on login (REQ-006), including quantity summing and cap",
+    "Test scenarios cover coupon code validation: valid, invalid, and expired coupons",
+    "Test scenarios cover guest checkout redirect to login then back to cart",
+    "Test scenarios include quantity boundary cases (max 10, exceeding stock)",
+    "Document contains a Traceability Matrix covering REQ-001 through REQ-006",
+    "Risk Analysis includes at least one risk related to concurrent stock management"
+  ]
+}

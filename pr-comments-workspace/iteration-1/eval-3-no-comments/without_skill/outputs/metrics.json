@@ -1,0 +1,25 @@
+{
+  "pr_number": 55,
+  "pr_title": "Update README with new environment variables",
+  "author": "dev-carol",
+  "branch": "docs/env-vars",
+  "base": "main",
+  "pr_state": "open",
+  "review_comments_count": 0,
+  "issue_comments_count": 0,
+  "files_changed": 1,
+  "total_additions": 12,
+  "total_deletions": 2,
+  "new_env_vars_documented": 3,
+  "comment_status": "no_comments",
+  "proactive_review_offered": true,
+  "review_findings": {
+    "positive_observations": 3,
+    "suggestions": 4,
+    "blockers": 0,
+    "overall_assessment": "approve_with_minor_suggestions"
+  },
+  "pr_risk_level": "low",
+  "pr_type": "documentation",
+  "generated_at": "2026-05-18"
+}

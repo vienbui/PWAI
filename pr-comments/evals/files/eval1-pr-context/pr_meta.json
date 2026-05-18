@@ -1,0 +1,11 @@
+{
+  "number": 141,
+  "title": "Add booking confirmation email and seat validation",
+  "body": "This PR adds a confirmation email flow for event bookings and adds seat count validation to prevent over-booking.",
+  "branch": "feature/booking-confirmation",
+  "base": "main",
+  "author": "dev-alice",
+  "state": "open",
+  "draft": false,
+  "url": "https://github.com/axon-rto/e2e-platform/pull/141"
+}

@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "Output is saved as a Markdown file (test-plan.md)",
+      "passed": true,
+      "evidence": "File exists at the expected path as 'test-plan.md' and contains valid Markdown with headings, tables, and formatting."
+    },
+    {
+      "text": "Test scenarios distinguish between guest and registered user cart behaviour",
+      "passed": true,
+      "evidence": "TS-006 covers guest user local storage cart; TS-034 covers registered user checkout; TS-035 covers guest checkout redirect; a dedicated 'Guest Cart Persistence & Security' section (TS-052 to TS-056) specifically addresses guest-only behavior. Registered user cross-device persistence is covered in TS-056."
+    },
+    {
+      "text": "Test scenarios cover cart merge on login (REQ-006), including quantity summing and cap",
+      "passed": true,
+      "evidence": "TS-046: 'Guest has Item A (qty 3) → logs in → account cart has Item A (qty 5)' → quantity becomes 8 (3+5). TS-047: 'Guest has Item A (qty 7) → logs in → account cart has Item A (qty 6): sum exceeds 10-unit cap' → quantity capped at 10."
+    },
+    {
+      "text": "Test scenarios cover coupon code validation: valid, invalid, and expired coupons",
+      "passed": true,
+      "evidence": "TS-025: valid percentage-discount coupon; TS-026: valid fixed-amount coupon; TS-027: 'Enter an invalid coupon code and click Apply' → error message shown; TS-028: 'Enter an expired coupon code and click Apply' → error message shown."
+    },
+    {
+      "text": "Test scenarios cover guest checkout redirect to login then back to cart",
+      "passed": true,
+      "evidence": "TS-035: 'Guest user clicks Checkout' → 'Redirected to login/register page; after successful login, returned to cart with items intact.' TS-036: 'Guest completes login after checkout redirect — cart items preserved' → 'Cart items from guest session present in cart after redirect back.'"
+    },
+    {
+      "text": "Test scenarios include quantity boundary cases (max 10, exceeding stock)",
+      "passed": true,
+      "evidence": "TS-003: 'Click Add to Cart when item is already at quantity 10 (stock > 10)' → stays at 10. TS-004: 'Click Add to Cart when item is already at max available stock (stock < 10)' → capped at stock limit. TS-019: 'Type a quantity exceeding available stock' → capped at max stock. TS-020: 'Type a quantity of 11 (exceeds 10-unit max)' → capped at 10."
+    },
+    {
+      "text": "Document contains a Traceability Matrix covering REQ-001 through REQ-006",
+      "passed": true,
+      "evidence": "Section 7 'Traceability Matrix' contains explicit rows for REQ-001 through REQ-006, with scenario IDs mapped to each requirement and coverage status (Full/Partial/Not covered)."
+    },
+    {
+      "text": "Risk Analysis includes at least one risk related to concurrent stock management",
+      "passed": true,
+      "evidence": "First row in Risk Analysis table: 'Race condition when two tabs/sessions add the last unit of stock simultaneously | Medium | High | Test concurrent add-to-cart requests; verify atomic stock decrement (REQ-005) covers pre-checkout stock checks too.'"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}

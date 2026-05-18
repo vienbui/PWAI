@@ -1,0 +1,55 @@
+{
+  "pr_number": 87,
+  "pr_title": "Refactor retry logic in API client",
+  "generated_at": "2026-05-18T00:00:00Z",
+  "model": "claude-sonnet-4-6",
+  "mode": "report",
+  "skill_used": false,
+  "files_changed": 1,
+  "total_comments": 3,
+  "comments_by_author": {
+    "copilot": 2,
+    "senior-dev": 1
+  },
+  "conflicts": {
+    "total_conflict_groups": 1,
+    "conflict_groups": [
+      {
+        "file": "src/api/client.ts",
+        "line": 67,
+        "position": 8,
+        "diff_hunk": "@@ -65,5 +65,7 @@ async function retryRequest(fn: () => Promise<Response>, attempt: number) {\n+  await sleep(attempt * 1000);\n+  return fn();",
+        "conflicting_comment_ids": [300001, 300002],
+        "conflict_type": "mutually_exclusive_strategies",
+        "description": "Comment 300001 (copilot) proposes replacing sleep() with exponentialBackoff(); comment 300002 (senior-dev) proposes removing sleep-based retry entirely in favour of a circuit-breaker pattern. Both target the same line and cannot both be applied."
+      }
+    ]
+  },
+  "non_conflicting_comments": [
+    {
+      "id": 300003,
+      "file": "src/api/client.ts",
+      "line": 65,
+      "author": "copilot",
+      "summary": "Add explicit return type annotation to retryRequest"
+    }
+  ],
+  "action_items": [
+    {
+      "priority": "high",
+      "comment_ids": [300001, 300002],
+      "file": "src/api/client.ts",
+      "line": 67,
+      "description": "Resolve conflict between exponential backoff (300001) and circuit-breaker (300002) strategies",
+      "requires_human_decision": true
+    },
+    {
+      "priority": "low",
+      "comment_ids": [300003],
+      "file": "src/api/client.ts",
+      "line": 65,
+      "description": "Apply return type annotation suggestion",
+      "requires_human_decision": false
+    }
+  ]
+}
