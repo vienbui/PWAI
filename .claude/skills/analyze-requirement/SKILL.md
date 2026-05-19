@@ -5,24 +5,32 @@ description: >
   produces a structured requirements analysis document. Covers feature overview,
   roles, UI elements, risk analysis, and test objectives. Saves output to
   docs/NN-requirements-analysis.md following the project's existing doc format.
+  Accepts text descriptions, attached images (screenshots, wireframes, mockups),
+  or a combination of both as input.
   Use when the user says "analyze requirement", "analyze this feature", "analyze
-  this spec", "requirements analysis", or provides a feature description and asks
-  to prepare for testing.
+  this spec", "requirements analysis", provides a feature description and asks
+  to prepare for testing, or attaches a screenshot/wireframe/mockup and asks to
+  analyze it.
 ---
 
 # Analyze Requirement
 
 Produces a structured requirements analysis document from a feature description,
-saving it to `docs/` in the project's established format.
+attached images (screenshots, wireframes, mockups), or both — saving the output
+to `docs/` in the project's established format.
 
 ---
 
 ## Phase 1 — Gather Input
 
-Ask the user if they haven't provided it:
-1. **Feature / requirement description** — what needs to be tested?
-2. **Application URL** (if different from `https://eventhub.rahulshettyacademy.com`)
-3. **User roles involved** — Admin, User, Guest, etc.
+Accept any combination of the following; ask only for what is missing and cannot be inferred:
+
+1. **Feature / requirement description** — text description of what needs to be tested.
+2. **Images** — screenshots, wireframes, mockups, or design files attached to the message.
+   - If images are provided, analyse them visually: extract UI elements, field names, labels, button text, navigation flows, and any visible constraints.
+   - Images may substitute for or supplement the text description; do not re-ask for a text description if images are sufficient.
+3. **Application URL** (if different from `https://eventhub.rahulshettyacademy.com`)
+4. **User roles involved** — Admin, User, Guest, etc. (infer from images if visible)
 
 If a URL is given, read the existing `playwright.config.ts` to confirm `baseURL`.
 

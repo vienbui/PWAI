@@ -1,5 +1,5 @@
 ---
-name: create-and-review-test-plan
+name: create-test-plan
 description: >
   Orchestrates the full test plan creation + multi-agent review pipeline in one
   command. Phase 1: generates the test plan (using the test-plan skill logic).
