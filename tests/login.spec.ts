@@ -10,7 +10,7 @@
  * TC-004  Empty password     → form submission blocked
  *
  * AI-Assisted QA Phase : Automation (Phase 3 of 3)
- * Derived from         : docs/02-test-cases.md
+ * Derived from         : docs/02-test-cases_login.md
  */
 
 import { test, expect } from '@playwright/test';

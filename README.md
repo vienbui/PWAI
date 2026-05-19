@@ -9,8 +9,8 @@ This project demonstrates how a QA engineer can leverage AI (Claude + Cursor) ac
 ## AI-Assisted QA Workflow
 
 ```
-Phase 1 ─ Analyze Requirement   →  docs/01-requirements-analysis.md
-Phase 2 ─ Create Test Cases     →  docs/02-test-cases.md
+Phase 1 ─ Analyze Requirement   →  docs/01-requirements-analysis_login.md
+Phase 2 ─ Create Test Cases     →  docs/02-test-cases_login.md
 Phase 3 ─ Implement Automation  →  tests/login.spec.ts
 ```
 
@@ -37,8 +37,8 @@ Each phase is driven by a **Cursor AI skill** — the AI reads the skill instruc
 playwright-ai-qa/
 ├── .claude/skills/             ← AI skill definitions (analyze, test-cases, implement)
 ├── docs/
-│   ├── 01-requirements-analysis.md   ← Phase 1 output
-│   └── 02-test-cases.md              ← Phase 2 output
+│   ├── 01-requirements-analysis_login.md   ← Phase 1 output
+│   └── 02-test-cases_login.md              ← Phase 2 output
 ├── helpers/
 │   └── auth.ts                       ← Reusable login() helper
 ├── tests/

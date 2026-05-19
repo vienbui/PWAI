@@ -95,4 +95,4 @@ Visit /login → Enter credentials → Submit → Land on authenticated home
 
 ---
 
-*Next phase → [02-test-cases.md](./02-test-cases.md)*
+*Next phase → [02-test-cases_login.md](./02-test-cases_login.md)*
